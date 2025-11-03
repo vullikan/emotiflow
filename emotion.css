@@ -1,0 +1,74 @@
+
+body{font-family: 'Segoe UI', Arial, sans-serif;margin:0;color:#222}
+.container{max-width:960px;margin:28px auto;padding:18px}
+
+body{background:linear-gradient(to right,var(--bg-start, #c2e9fb),var(--bg-end, #c2e9fb));}
+.container{max-width:960px;margin:28px auto;padding:18px}
+header.page-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header.page-header h1{margin:0;color:var(--primary, #4a90e2)}
+.header-actions{display:flex;align-items:center;gap:10px}
+.translate-emotion{
+  
+  position:fixed;
+  left:14px;
+  bottom:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  padding:0;
+  border-radius:999px;
+  background:var(--primary, #4a90e2);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  border:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  z-index:160;
+}
+.translate-emotion:hover{opacity:0.95}
+.translate-emotion:focus{outline:3px solid rgba(53,122,189,0.14);outline-offset:3px}
+.intro{margin-top:12px;font-size:1.05rem;color:#333}
+.tips{margin-top:18px;background:#fff;padding:14px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.05)}
+.tips ul{margin:0;padding-left:1.2rem}
+.tips li{margin-bottom:8px}
+.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.video-card{background:#fff;padding:10px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.05)}
+.video-card iframe{width:100%;height:190px;border-radius:8px;border:0}
+.back{display:inline-block;margin-top:18px;padding:8px 12px;background:var(--primary,#4a90e2);color:#fff;border-radius:8px;text-decoration:none}
+.attribution{margin-top:14px;color:#666;font-size:.9rem}
+
+@media (max-width:520px){
+  .video-card iframe{height:160px}
+}
+
+@media (max-width:900px){
+  .container{padding:14px}
+  .videos{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+}
+
+@media (max-width:640px){
+  .container{margin:16px auto;padding:12px}
+  .intro{font-size:1rem} 
+  .video-card iframe{height:150px}
+}
+
+@media (max-width:420px){
+  .container{margin:12px auto;padding:10px}
+  .video-card iframe{height:120px}
+  header.page-header{flex-direction:column;align-items:flex-start;gap:8px}
+}
+
+
+@media (max-width:900px){
+  .translate-emotion{width:48px;height:48px}
+}
+
+@media (max-width:640px){
+  .translate-emotion{left:10px;bottom:14px;width:44px;height:44px}
+}
+
+@media (max-width:420px){
+  .translate-emotion{left:8px;bottom:12px;width:40px;height:40px}
+}

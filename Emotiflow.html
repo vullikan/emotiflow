@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>EmotiFlow</title>
+  <link rel="stylesheet" href="main.css">
+</head>
+<body class="page-emotiflow">
+
+  <header>
+    <h1>EmotiFlow</h1>
+    <p class="welcome">Bienvenido, usuario 👋</p>
+    <p>Conta tus emociones y te damos una recomendacion para tu dia</p>
+
+   
+    <div class="user-menu">
+      <button class="user-btn" aria-expanded="false" aria-controls="user-panel" aria-label="Abrir menú de usuario">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <path d="M12 12c2.761 0 5-2.239 5-5s-2.239-5-5-5-5 2.239-5 5 2.239 5 5 5z" fill="#fff" opacity="0.9"/>
+          <path d="M4 20c0-4 4-6 8-6s8 2 8 6v1H4v-1z" fill="#fff" opacity="0.9"/>
+        </svg>
+      </button>
+      <div class="user-panel" id="user-panel" role="menu" aria-hidden="true">
+        <a href="logout.php" target="_top" class="user-item" role="menuitem">Cerrar sesión</a>
+      </div>
+    </div>
+  </header>
+
+ 
+  <div class="emotion-menu" aria-hidden="false">
+    <button class="emotion-btn" aria-expanded="false" aria-controls="emotion-panel">Emociones</button>
+    <div class="emotion-panel" id="emotion-panel" role="menu">
+      <a href="feliz.html" class="emotion-item" role="menuitem">Feliz</a>
+      <a href="triste.html" class="emotion-item" role="menuitem">Triste</a>
+      <a href="estresado.html" class="emotion-item" role="menuitem">Estresado</a>
+      <a href="motivado.html" class="emotion-item" role="menuitem">Motivado</a>
+      <a href="enojado.html" class="emotion-item" role="menuitem">Enojado</a>
+    </div>
+  </div>
+
+  <main>
+    <label for="emotion">¿Cómo te sentís hoy?</label>
+    <select id="emotion">
+      <option value="">Seleccioná una emoción</option>
+      <option value="feliz">Good​💋​🔥​♀️​</option>
+      <option value="triste">Tiste😭​☠️​🙏​</option>
+      <option value="estresado">Re quemado​​😡​​🥵​</option>
+      <option value="motivado">Cebado🌳​🏠​🌳​</option>
+      <option value="enojado">Matado🥺​👹​</option>
+    </select>
+
+    <label for="note">¿Querés anotar algo?</label>
+    <textarea id="note" rows="4" placeholder="Escribí tus pensamientos..."></textarea>
+
+  <button onclick="mostrarSugerencia()" class="boton">Enviar</button>
+
+  <div class="suggestion" id="sugerencia" style="display:none;"></div>
+  </main>
+
+  <footer>
+    <div class="footer-credit">EmotiFlow ©2025 - Bienestar emocional para todos</div>
+  </footer>
+
+  <script src="Emotiflow.js"></script>
+
+  <a href="./Emotiflowingles.html" class="translate-fab" aria-label="Translate to English">EN</a>
+</body>
+</html>
+
+ 

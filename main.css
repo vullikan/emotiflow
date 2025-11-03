@@ -1,0 +1,211 @@
+:root{
+  --primary: #4a90e2;
+  --primary-dark: #357ABD;
+  --bg-start: #c2e9fb;
+  --bg-end: #c2e9fb;
+}
+
+/* ---------- Base (shared) ---------- */
+html,body{height:100%}
+body{font-family: 'Segoe UI', Arial, sans-serif;margin:0;min-height:100vh;background:linear-gradient(to right,var(--bg-start),var(--bg-end));display:flex;flex-direction:column;align-items:center}
+header{padding:2rem;text-align:center}
+h1{margin:0;color:#3f3d56}
+p{max-width:640px;color:#444}
+main{width:90%;max-width:640px}
+
+a.boton{display:inline-block;padding:.6rem 1rem;border-radius:8px;background:var(--primary);color:#fff;text-decoration:none}
+a.boton:hover{background:var(--primary-dark)}
+
+/* ---------- Login page ---------- */
+.page-login .login{background:#fff;padding:25px 30px;border-radius:8px;width:320px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.page-login .login h2{text-align:center;margin-bottom:16px}
+.page-login .login input[type="text"],.page-login .login input[type="password"],.page-login .login input[type="submit"]{width:100%;padding:10px;border-radius:8px;border:1px solid #ccc;font-size:14px;margin-bottom:12px}
+.page-login .login input[type="submit"]{background:#000;color:#fff;border:none;cursor:pointer}
+
+/* center the login container in the viewport */
+.page-login{height:100vh;display:flex;align-items:center;justify-content:center}
+
+/* ensure translation link inside login is centered */
+.page-login .login .traducir{display:flex;justify-content:center;margin-top:8px}
+.page-login .login .traducir a.boton{display:inline-block}
+
+/* helper link below forms */
+.page-login .login .helper{margin-top:10px;text-align:center;color:#444;font-size:0.95rem}
+.page-login .login .helper a{color:var(--primary);text-decoration:none;font-weight:600}
+.page-login .login .helper a:hover{text-decoration:underline}
+
+/* ---------- EmotiFlow page ---------- */
+.page-emotiflow main{background:#fff;padding:1.75rem;border-radius:18px;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.page-emotiflow label{display:block;margin-top:1rem;font-weight:600}
+.page-emotiflow select,.page-emotiflow textarea{width:100%;padding:.6rem;border:1px solid #ccc;border-radius:8px;font-size:1rem;margin-top:.5rem}
+.page-emotiflow .suggestion{margin-top:1.5rem;padding:1rem;background:#f0f8ff;border-left:5px solid var(--primary);font-style:italic}
+
+/* style the submit/send button on EmotiFlow pages */
+.page-emotiflow button{
+  background:var(--primary);
+  color:#fff;
+  border:none;
+  padding:.75rem 1.1rem;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:600;
+  display:block;
+  margin:1rem auto 0; /* center inside main */
+  box-shadow:0 6px 14px rgba(74,144,226,0.18);
+}
+.page-emotiflow button:hover{background:var(--primary-dark);transform:translateY(-1px)}
+.page-emotiflow button:active{transform:translateY(0)}
+.page-emotiflow button:focus{outline:3px solid rgba(53,122,189,0.12);outline-offset:2px}
+
+.user-menu{position:fixed;z-index:140;display:inline-block}
+.page-emotiflow .user-menu{right:14px;top:12px}
+/* Align panel to the right of the button when menu is on the right */
+.page-emotiflow .user-panel{left:auto;right:0;top:52px}
+.user-menu.top-right, .user-menu.righted{right:14px;top:12px}
+.user-btn{background:var(--primary);border:none;color:#fff;padding:8px;border-radius:999px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.08)}
+.user-btn svg{display:block}
+.user-panel{position:absolute;left:0;top:52px;background:#fff;border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,0.12);min-width:160px;padding:8px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:translateY(6px);pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.user-panel.open{opacity:1;transform:translateY(0);pointer-events:auto}
+.user-item{display:block;padding:10px 12px;color:#333;text-decoration:none;border-radius:8px;font-weight:600;background:transparent}
+.user-item:hover{background:linear-gradient(90deg,rgba(74,144,226,0.06),rgba(74,144,226,0.03))}
+
+/* small screens: adjust user menu */
+@media (max-width:420px){
+  .user-panel{top:48px;left:8px;min-width:140px}
+}
+
+/* Floating translate button (FAB) bottom-right */
+.translate-fab{display:none}
+
+/* EmotiFlow: show a circular FAB bottom-left for translation */
+.page-emotiflow .translate-fab{
+  display:inline-flex;
+  position:fixed;
+  left:14px;
+  bottom:18px;
+  width:52px;
+  height:52px;
+  border-radius:999px;
+  background:var(--primary);
+  color:#fff;
+  align-items:center;
+  justify-content:center;
+  font-weight:700;
+  text-decoration:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  z-index:160;
+}
+.emotion-menu{position:fixed;left:12px;top:12px;z-index:150}
+.emotion-btn{background:var(--primary);border:none;color:#fff;padding:8px;border-radius:8px;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,0.08);font-weight:700}
+.emotion-panel{position:absolute;left:0;top:44px;background:#fff;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);min-width:180px;padding:8px;display:flex;flex-direction:column;gap:6px;opacity:0;transform:scaleY(0);transform-origin:top;pointer-events:none;transition:opacity .18s ease,transform .18s ease}
+.emotion-panel.open{opacity:1;transform:scaleY(1);pointer-events:auto}
+.emotion-item{display:block;padding:10px 12px;color:#333;text-decoration:none;border-radius:8px;font-weight:600;background:transparent}
+.emotion-item:hover{background:linear-gradient(90deg,rgba(74,144,226,0.06),rgba(74,144,226,0.03))}
+
+@media (max-width:420px){
+  .emotion-menu{left:8px;top:8px}
+  .emotion-panel{min-width:140px;top:40px}
+}
+
+/* Responsive: tablet and mobile adjustments */
+@media (max-width:900px){
+  header{padding:1.2rem}
+  main{width:94%;max-width:720px}
+  .page-emotiflow button{padding:.6rem 1rem}
+  .translate-fab{width:48px;height:48px}
+}
+
+@media (max-width:640px){
+  header{padding:.9rem}
+  h1{font-size:1.35rem}
+  .user-menu{top:8px;right:8px}
+  .page-emotiflow .welcome{font-size:1rem}
+  .page-emotiflow main{padding:1rem;border-radius:12px}
+  .translate-fab{left:10px;bottom:14px;width:44px;height:44px}
+}
+
+@media (max-width:420px){
+  h1{font-size:1.15rem}
+  .page-emotiflow main{padding:.8rem;border-radius:10px}
+  .translate-fab{left:8px;bottom:12px;width:40px;height:40px}
+  .user-btn{padding:6px}
+  .emotion-btn{padding:6px;font-size:.95rem}
+}
+.page-emotiflow .translate-fab:focus{outline:3px solid rgba(53,122,189,0.14);outline-offset:3px}
+
+/* Welcome text styling */
+.page-emotiflow .welcome{font-size:1.05rem;color:var(--primary-dark);margin-top:6px;font-weight:600}
+
+/* ---------- Partemotivadora page ---------- */
+.page-partemotivadora .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:20px;width:100%;max-width:1000px}
+.page-partemotivadora .card{background:#fff;padding:20px;border-radius:15px;box-shadow:0 4px 10px rgba(0,0,0,0.1);text-align:center;transition:transform .3s,box-shadow .3s;cursor:pointer}
+
+/* ---------- Footer (shared) ---------- */
+footer{margin-top:auto;padding:1.5rem 1rem;text-align:center;color:#555;width:100%;display:flex;flex-direction:column;align-items:center;gap:.5rem}
+.footer-credit{font-size:.95rem;color:#666}
+
+
+
+
+/* ---------- Emotion pages (merged from emotion.css) ---------- */
+.page-emotion {background:#c2e9fb;color:#222}
+.page-emotion .container{max-width:960px;margin:28px auto;padding:18px}
+.page-emotion header.page-header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.page-emotion header.page-header h1{margin:0;color:var(--primary, #4a90e2)}
+.page-emotion .header-actions{display:flex;align-items:center;gap:10px}
+.page-emotion .translate-emotion{
+  /* Floating translate FAB (bottom-left) to match EmotiFlow */
+  position:fixed;
+  left:14px;
+  bottom:18px;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
+  width:52px;
+  height:52px;
+  padding:0;
+  border-radius:999px;
+  background:var(--primary, #4a90e2);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  border:none;
+  box-shadow:0 10px 30px rgba(0,0,0,0.15);
+  z-index:160;
+}
+
+.page-emotion .translate-emotion:hover{opacity:0.95}
+.page-emotion .translate-emotion:focus{outline:3px solid rgba(53,122,189,0.14);outline-offset:3px}
+.page-emotion .intro{margin-top:12px;font-size:1.05rem;color:#333}
+.page-emotion .tips{margin-top:18px;background:#fff;padding:14px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.05)}
+.page-emotion .tips ul{margin:0;padding-left:1.2rem}
+.page-emotion .tips li{margin-bottom:8px}
+.page-emotion .videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:14px;margin-top:18px}
+.page-emotion .video-card{background:#fff;padding:10px;border-radius:10px;box-shadow:0 8px 20px rgba(0,0,0,0.05)}
+.page-emotion .video-card iframe{width:100%;height:190px;border-radius:8px;border:0}
+.page-emotion .back{display:inline-block;margin-top:18px;padding:8px 12px;background:var(--primary,#4a90e2);color:#fff;border-radius:8px;text-decoration:none}
+.page-emotion .attribution{margin-top:14px;color:#666;font-size:.9rem}
+
+@media (max-width:520px){
+  .page-emotion .video-card iframe{height:160px}
+}
+
+@media (max-width:900px){
+  .page-emotion .container{padding:14px}
+  .page-emotion .videos{grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+  .page-emotion .translate-emotion{width:48px;height:48px}
+}
+
+@media (max-width:640px){
+  .page-emotion .container{margin:16px auto;padding:12px}
+  .page-emotion .intro{font-size:1rem}
+  .page-emotion .video-card iframe{height:150px}
+  .page-emotion .translate-emotion{left:10px;bottom:14px;width:44px;height:44px}
+}
+
+@media (max-width:420px){
+  .page-emotion .container{margin:12px auto;padding:10px}
+  .page-emotion .video-card iframe{height:120px}
+  .page-emotion header.page-header{flex-direction:column;align-items:flex-start;gap:8px}
+  .page-emotion .translate-emotion{left:8px;bottom:12px;width:40px;height:40px}
+}
